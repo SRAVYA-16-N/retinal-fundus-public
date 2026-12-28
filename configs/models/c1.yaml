@@ -1,0 +1,18 @@
+# Ablation C1: A3 design with ConvNeXt-T (plan Week 3). Same optimisation budget as the baselines; effective batch 32.
+experiment: ablation_c1
+model: convnext_t
+views: dual
+fusion: gate
+pretrained: true
+lr: null            # A3: chosen by its own validation LR grid; A1/A2/C1/C2 reuse A3's chosen LR (plan)
+weight_decay: 0.05
+epochs: 30
+warmup_epochs: 2
+batch_size: 8
+accum_steps: 4
+patience: 7
+min_delta: 0.0
+grad_clip: 1.0
+amp: true
+num_workers: 4
+eval_batch_size: 16
