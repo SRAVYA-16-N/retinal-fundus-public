@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the model · Fundus AI</title>
+<meta name="description" content="Model, data, threshold, explainability, limitations and runtime diagnostics of the Fundus AI research prototype.">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b5d8a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='19' cy='14' r='3' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="Fundus AI home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--primary)"/><circle cx="16" cy="16" r="9" fill="none" stroke="var(--primary-ink)" stroke-width="2"/><circle cx="19" cy="14" r="3" fill="var(--primary-ink)"/></svg>
+    <span><span class="brand-name">Fundus AI</span><br><span class="brand-sub">AI-assisted glaucoma suspicion screening</span></span>
+  </a>
+  <nav class="header-actions" aria-label="Main">
+    <a class="icon-btn" href="/"><span>Screening</span></a>
+    <a class="icon-btn" href="/about" aria-current="page"><span>About &amp; model</span></a>
+    <button class="icon-btn" id="theme" type="button"><span>Auto</span></button>
+  </nav>
+</div></header>
+
+<main id="main">
+  <div class="intro">
+    <div>
+      <h1>About the model</h1>
+      <p>What runs behind the screening page, where each number comes from, and what the output does and does not mean.</p>
+    </div>
+    <span class="disclaimer" data-icon="shield">Research screening tool — not a clinical diagnosis.</span>
+  </div>
+
+  <div class="about">
+    <nav class="toc" aria-label="On this page">
+      <a href="#model">Model</a>
+      <a href="#scoring">How an image is scored</a>
+      <a href="#explainability">Explainability</a>
+      <a href="#data">Training data and label</a>
+      <a href="#performance">Research performance</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#diagnostics">Diagnostics</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+
+    <div>
+      <section class="card" id="model">
+        <div class="card-head"><h2>Model</h2><span class="hint" id="model-hint"></span></div>
+        <div class="card-body">
+          <div class="notice warn hidden" id="fallback-note" style="margin-bottom:14px"></div>
+          <dl class="facts" id="facts"><div><dt>Model</dt><dd>Loading…</dd></div></dl>
+        </div>
+      </section>
+
+      <section class="card" id="scoring">
+        <div class="card-head"><h2>How an image is scored</h2></div>
+        <div class="card-body prose"><ul>
+          <li><b>Whole-retina photographs:</b> the retinal field of view is located and everything outside it is set to black (this also removes text burned into the border by some cameras). If the field cannot be found, the whole image is used and the result says so.</li>
+          <li><b>Optic-disc crops:</b> used as they are, without masking.</li>
+          <li>The image is padded to a square, resized to 384 × 384 pixels and normalised with ImageNet statistics — the same preprocessing as in training and evaluation.</li>
+          <li>Each of the five checkpoints (five training seeds) produces a probability; the ensemble output is their mean.</li>
+          <li>The mean is compared with a fixed decision threshold chosen once on the Chaksu validation split (Youden index). It is never adjusted to uploaded images or labels.</li>
+          <li>The displayed probability is temperature-scaled, with the temperature fitted on the same validation split. Scaling changes the number shown but never the decision.</li>
+          <li><b>Ensemble agreement</b> counts the checkpoints whose own probability falls on the same side of the threshold as the ensemble.</li>
+        </ul></div>
+      </section>
+
+      <section class="card" id="explainability">
+        <div class="card-head"><h2>Explainability</h2></div>
+        <div class="card-body prose">
+          <p style="margin-top:0">The attention map is <b>Grad-CAM</b> of the glaucoma-suspicion output for the first ensemble checkpoint, computed at the layer declared before the study (<span class="mono" id="cam-layer">the last stage</span>). It shows the regions whose features increased that output.</p>
+          <ul>
+            <li>It is a post-hoc visual aid, not a clinical segmentation, and it does not prove that the model uses clinically meaningful features.</li>
+            <li>For VMamba-T, the classifier applies a normalisation layer after the Grad-CAM layer and before pooling, so the map is an approximation of what drives the final output.</li>
+            <li>The map is rescaled to its own minimum and maximum for display, so colours are not comparable between images.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="data">
+        <div class="card-head"><h2>Training data and label</h2></div>
+        <div class="card-body prose"><ul>
+          <li>All checkpoints were trained on <b>Chaksu</b>: Indian whole-retina photographs from three camera types (official train split, with 20 % held out for validation).</li>
+          <li>The positive class is <b>glaucoma suspicion by majority vote of expert graders</b>. It is not a confirmed clinical diagnosis.</li>
+          <li>Other datasets define glaucoma differently, so agreement with your labels depends partly on how those labels were made.</li>
+        </ul></div>
+      </section>
+
+      <section class="card" id="performance">
+        <div class="card-head"><h2>Research performance</h2><span class="hint">held-out test splits · fixed Chaksu threshold · no retraining</span></div>
+        <div class="card-body">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Dataset</th><th>Image type</th><th class="num">Images</th><th class="num">Glaucoma</th><th class="num">AUC (95% CI)</th><th class="num">Sensitivity</th><th class="num">Specificity</th></tr></thead>
+            <tbody id="perf"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+          </table></div>
+          <p class="small ink2" style="margin:12px 0 0">Chaksu is the development dataset; the others are external tests. Whole-retina and optic-disc-crop results are reported separately and never pooled. Source: <span class="mono" id="perf-src">reports/checkpoint3/metrics.json</span>.</p>
+        </div>
+      </section>
+
+      <section class="card" id="limitations">
+        <div class="card-head"><h2>Limitations</h2></div>
+        <div class="card-body prose"><ul>
+          <li><b>Whole retina vs optic-disc crop:</b> the model was trained on whole-retina photographs. Performance was lower on external datasets and lowest on optic-disc crops; crop results should be interpreted cautiously.</li>
+          <li><b>Threshold transfer:</b> the Chaksu threshold does not transfer well — sensitivity on the external datasets at that threshold was well below the Chaksu value.</li>
+          <li><b>Probability:</b> temperature scaling gave no supported improvement on the Chaksu test set; read the probability as a score, not a guaranteed risk.</li>
+          <li><b>Batch evaluation:</b> metrics computed on a small labelled batch are very uncertain and are shown without confidence intervals.</li>
+          <li><b>Quick mode</b> uses one checkpoint; the threshold was set for the five-checkpoint ensemble, so its results are approximate.</li>
+          <li><b>De-identification:</b> the field-of-view mask is not a de-identification tool; material inside the retinal field is kept.</li>
+        </ul></div>
+      </section>
+
+      <section class="card" id="diagnostics">
+        <div class="card-head"><h2>Diagnostics</h2><span class="hint">what is actually running</span></div>
+        <div class="card-body">
+          <dl class="kv" id="diag"><dt>State</dt><dd>Loading…</dd></dl>
+          <h3 style="font-size:14px;margin:20px 0 8px">Checkpoints</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Run</th><th class="num">Seed</th><th class="num">Epoch</th><th class="num">Parameters</th><th>SHA-256</th></tr></thead>
+            <tbody id="ckpts"><tr><td colspan="6" class="muted">Not loaded yet.</td></tr></tbody>
+          </table></div>
+          <div id="equiv"></div>
+        </div>
+      </section>
+
+      <section class="card" id="privacy">
+        <div class="card-head"><h2>Privacy and intended use</h2></div>
+        <div class="card-body prose">
+          <p style="margin-top:0">The server runs on this computer and listens only on <span class="mono">127.0.0.1</span> by default. Uploaded images are decoded in memory, are not written to disk, and are discarded when the server stops.</p>
+          <p style="margin-bottom:0">This software is a research prototype from a student project. It has not been validated for clinical use and must not be used to make decisions about a person's eye care.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="footer-inner">
+  <span>Fundus AI · research prototype, not a medical device</span>
+  <span>Configuration: <span class="mono">configs/app.yaml</span></span>
+</div></footer>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/about.js"></script>
+</body>
+</html>

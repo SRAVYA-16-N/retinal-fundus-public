@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaucoma screening · Fundus AI</title>
+<meta name="description" content="AI-assisted glaucoma suspicion screening of retinal fundus photographs (research prototype).">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b5d8a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='19' cy='14' r='3' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="Fundus AI home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--primary)"/><circle cx="16" cy="16" r="9" fill="none" stroke="var(--primary-ink)" stroke-width="2"/><circle cx="19" cy="14" r="3" fill="var(--primary-ink)"/></svg>
+    <span><span class="brand-name">Fundus AI</span><br><span class="brand-sub">AI-assisted glaucoma suspicion screening</span></span>
+  </a>
+  <nav class="header-actions" aria-label="Main">
+    <a class="icon-btn" href="/" aria-current="page"><span>Screening</span></a>
+    <a class="icon-btn" href="/about" id="about-link"><span>About &amp; model</span></a>
+    <button class="icon-btn" id="theme" type="button"><span>Auto</span></button>
+  </nav>
+</div></header>
+
+<main id="main">
+  <!-- =============================== upload workspace -->
+  <section id="view-upload" aria-labelledby="h-screen">
+    <div class="intro">
+      <div>
+        <h1 id="h-screen">Glaucoma screening</h1>
+        <p>Upload retinal fundus photographs for AI-assisted glaucoma suspicion screening. One photograph gives a detailed analysis; several give a batch overview.</p>
+      </div>
+      <span class="disclaimer" data-icon="shield">Research screening tool — not a clinical diagnosis.</span>
+    </div>
+
+    <div class="workspace">
+      <div>
+        <div class="dropzone" id="drop" tabindex="0" role="button" aria-describedby="dz-meta" aria-label="Add retinal images">
+          <input type="file" id="pick-files" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+          <input type="file" id="pick-folder" webkitdirectory directory multiple>
+          <div>
+            <div class="dz-icon" data-icon="upload"></div>
+            <div class="dz-title">Drag &amp; drop retinal images here</div>
+            <div class="dz-sub">or <span class="link">browse files</span></div>
+            <div class="dz-actions"><button class="btn secondary" type="button" id="btn-folder"><span data-icon="folder"></span>Choose a folder</button></div>
+            <div class="dz-meta" id="dz-meta">JPG, JPEG or PNG · one image or many · up to <span data-limit="max_file_mb">40</span> MB each</div>
+          </div>
+        </div>
+
+        <div class="filebar hidden" id="filebar">
+          <h2 id="file-count">0 images</h2>
+          <button class="btn ghost" type="button" id="clear-files">Remove all</button>
+        </div>
+        <div class="files" id="files" aria-live="polite"></div>
+
+        <div class="howto" id="howto">
+          <div><span class="n">1</span><b>Upload photographs</b><span>Colour fundus photographs of the retina, or images already cropped to the optic disc.</span></div>
+          <div><span class="n">2</span><b>Analyze</b><span>A 5-checkpoint VMamba ensemble estimates the probability of expert-labelled glaucoma suspicion.</span></div>
+          <div><span class="n">3</span><b>Review the result</b><span>Suspected / not suspected against a fixed threshold, model agreement and an attention map.</span></div>
+        </div>
+      </div>
+
+      <aside class="card settings" aria-label="Analysis settings">
+        <div class="model-state loading" id="model-state" role="status">
+          <span class="dot"></span>
+          <div><b id="ms-title">Loading screening model…</b><div class="sub" id="ms-sub">Starting</div></div>
+        </div>
+        <div class="setting hidden" id="loading-steps-wrap">
+          <ul class="steps" id="loading-steps" style="margin:0"></ul>
+        </div>
+        <div class="setting">
+          <span class="setting-label" id="lbl-type">Image type</span>
+          <div class="choice" role="radiogroup" aria-labelledby="lbl-type">
+            <label><input type="radio" name="image_type" value="full" checked><span class="opt"><b>Whole retina</b><span>Standard fundus photograph</span></span></label>
+            <label><input type="radio" name="image_type" value="crop"><span class="opt"><b>Optic-disc crop</b><span>Already cropped to the disc</span></span></label>
+          </div>
+          <div class="notice warn hidden" id="crop-note" style="margin-top:12px"><span data-icon="info"></span><span>Optic-disc crop performance was lower in the research evaluation. Results should therefore be interpreted cautiously.</span></div>
+        </div>
+        <div class="setting">
+          <label class="toggle"><span class="t-text">Generate attention map<span>Grad-CAM for a single image. In a batch, open any image to generate one.</span></span><span class="switch"><input type="checkbox" id="opt-explain" checked><i></i></span></label>
+          <details class="adv" style="margin-top:16px">
+            <summary>Advanced</summary>
+            <div class="adv-body">
+              <label class="toggle"><span class="t-text">Quick mode<span>Use 1 of the 5 checkpoints (about 5× faster). The threshold was set for the full ensemble, so results are approximate.</span></span><span class="switch"><input type="checkbox" id="opt-quick"><i></i></span></label>
+              <div style="margin-top:16px">
+                <span class="setting-label" style="margin-bottom:2px">Labels for evaluation (optional)</span>
+                <span class="small muted">CSV with columns <span class="mono">filename,label</span> (1 = glaucoma, 0 = normal). Adds an evaluation section to batch results.</span>
+                <div class="labels-file"><input type="file" id="opt-labels" accept=".csv,text/csv"><button class="btn ghost hidden" type="button" id="clear-labels">Remove</button></div>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="run">
+          <button class="btn lg" id="analyze" type="button" disabled>Analyze images</button>
+          <div id="run-error"></div>
+          <span class="disclaimer" data-icon="shield">Research screening tool — not a clinical diagnosis.</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =============================== progress -->
+  <section id="view-progress" class="hidden" aria-live="polite">
+    <div class="card card-pad center-stage">
+      <div class="eyebrow" id="pg-eyebrow">Analysis</div>
+      <h2 style="font-size:22px;margin-top:6px" id="pg-title">Analyzing images…</h2>
+      <ul class="steps" id="pg-steps"></ul>
+      <p class="small muted" style="margin:18px 0 0" id="pg-note">Results appear here automatically. The page stays responsive while the model runs.</p>
+    </div>
+  </section>
+
+  <!-- =============================== single result -->
+  <section id="view-single" class="hidden"></section>
+
+  <!-- =============================== batch result -->
+  <section id="view-batch" class="hidden"></section>
+</main>
+
+<div class="scrim hidden" id="scrim"></div>
+<aside class="drawer hidden" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-head"><h2 id="drawer-title">Image</h2><button class="btn ghost" type="button" id="drawer-close" aria-label="Close"><span data-icon="x"></span>Close</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<footer class="footer"><div class="footer-inner">
+  <span>Fundus AI · research prototype, not a medical device</span>
+  <span>Images are processed on this computer and are not stored</span>
+  <span id="footer-model"></span>
+</div></footer>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
