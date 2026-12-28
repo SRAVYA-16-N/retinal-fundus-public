@@ -1,0 +1,18 @@
+# torch / torchvision are intentionally not listed: Kaggle provides them.
+timm
+numpy
+pandas
+pyarrow
+scikit-learn
+scipy
+opencv-python-headless
+pillow
+albumentations
+imagehash
+pyyaml
+tqdm
+matplotlib
+fvcore
+einops  # VMamba (mamba2/ssd_minimal.py imports it unguarded)
+tensorboard
+pytest

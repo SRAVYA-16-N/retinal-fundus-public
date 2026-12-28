@@ -1,0 +1,58 @@
+# Data and run outputs (contents ignored, .gitkeep kept)
+data/raw/*
+data/processed/*
+runs/*
+
+# Weights, large artifacts, wheels
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.whl
+
+# Secrets
+kaggle.json
+.env
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+
+# OS / tooling
+.DS_Store
+wandb/
+
+# Always keep placeholders tracked
+!.gitkeep
+
+# Private material omitted from the source release
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc
+_netrc
+.pypirc
+.aws/
+.ssh/
+credentials.json
+service-account*.json
+artifacts/
+external/
+private-evidence/
+data/**
+!data/raw/
+!data/processed/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+kaggle/
+reports/**
+!reports/checkpoint3/
+!reports/checkpoint3/metrics.json
+!reports/checkpoint3/final_results_summary.md
