@@ -1,0 +1,76 @@
+# Screening app configuration (app/ + src/inference/). Environment variables override the marked keys.
+#
+# Research integrity: preprocessing, threshold, temperature, ensemble members and class mapping are those of the
+# accepted research pipeline. Threshold and temperature are NOT typed here: they are read from `calibration.source`,
+# where they were fitted on Chaksu validation only (Checkpoint 2 threshold; Checkpoint 3 decision D2). The engine
+# refuses a preprocessing block that differs from the protocol (configs/protocol.yaml).
+
+# Which model serves predictions.             env: MODEL_BACKEND
+#   vmamba      the final research model (A0: global-only VMamba-T, 5-seed ensemble)  <- default
+#   maxvit_dev  DEVELOPMENT FALLBACK ONLY (MaxViT-T comparator); never presented as the research model
+model_backend: vmamba
+
+# Where inference runs.                        env: MODEL_DEVICE
+#   auto  CUDA if available, else CPU;  cuda  require CUDA;  cpu  force CPU
+device: auto
+
+vmamba:
+  # VMamba source tree (MzeroMiko/VMamba @ 2ed52ead…, as packaged in the mamba-wheels build).   env: VMAMBA_ROOT
+  source_root: external/VMamba
+  constructor: vmamba_tiny_s1l8
+  # Allow VMamba's own PyTorch reference operators (selective_scan_torch, CrossScanF/CrossMergeF) when the CUDA
+  # kernels are not available. Same architecture and weights; verified against the saved GPU validation predictions
+  # (scripts/verify_vmamba_cpu.py -> reports/app/vmamba_cpu_equivalence.json). Set false to require CUDA.
+  allow_reference_ops: true
+  # CPU selective scan:  chunked    same recurrence computed in chunks (src/inference/fast_scan.py), ~4x faster  <- default
+  #                      reference  VMamba's own selective_scan_torch, one Python step per token
+  # Both are checked against the saved GPU predictions by scripts/verify_vmamba_cpu.py (reports/app/).
+  cpu_scan: chunked
+
+# Folder holding the frozen run directories (best.pt + COMPLETE.json).   env: GLAUCOMA_CHECKPOINT_ROOT
+checkpoint_root: artifacts/checkpoints/runs
+verify_checkpoint_hashes: true
+
+backends:
+  vmamba:
+    role: research
+    label: VMamba-T
+    model: vmamba_t
+    calibration_key: vmamba_t
+    runs:                      # configs/final_model.yaml -> ensemble.members
+      - baseline_vmamba_t_chaksu_lr0.0001_s20261101
+      - baseline_vmamba_t_chaksu_lr0.0001_s20261102
+      - baseline_vmamba_t_chaksu_lr0.0001_s20261103
+      - baseline_vmamba_t_chaksu_lr0.0001_s20261104
+      - baseline_vmamba_t_chaksu_lr0.0001_s20261105
+  maxvit_dev:
+    role: development_fallback
+    label: "Development fallback: MaxViT-T"
+    model: maxvit_t
+    calibration_key: maxvit_t
+    runs:
+      - baseline_maxvit_t_chaksu_lr0.0001_s20261101
+      - baseline_maxvit_t_chaksu_lr0.0001_s20261102
+      - baseline_maxvit_t_chaksu_lr0.0001_s20261103
+      - baseline_maxvit_t_chaksu_lr0.0001_s20261104
+      - baseline_maxvit_t_chaksu_lr0.0001_s20261105
+
+calibration:
+  source: reports/checkpoint3/metrics.json      # calibration.<key>.threshold / .fit.temperature
+  ensemble: mean_probability                    # protocol: average the members' softmax probabilities
+
+# Must equal the research protocol; changing these is refused at start-up.
+preprocessing:
+  input_size: 384
+  normalisation: imagenet
+  on_fov_failure: fallback     # app only: use the whole image and say so, instead of rejecting the upload
+
+explainability:
+  method: gradcam              # src/xai/gradcam.py, predeclared target layers (execution plan §6)
+  member_index: 0              # Grad-CAM of ensemble member 1
+  default_on: true
+
+limits:
+  max_file_mb: 40
+  max_batch_files: 500
+  allowed_extensions: [".jpg", ".jpeg", ".png"]
