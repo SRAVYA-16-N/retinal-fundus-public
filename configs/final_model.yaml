@@ -1,0 +1,64 @@
+# Final Checkpoint 2 model, fixed on Chaksu validation only. Do not edit after test access.
+status: frozen
+decided: 2026-10-17, validation only, before any Checkpoint 2 test access
+rule: A3 if delta AUC_val(A3 - A0) > 0 and its paired stratified cluster-bootstrap 95% CI lower bound > 0; otherwise
+  A0 (approved 2026-10-16, reports/checkpoint2_execution_plan.md section 6)
+evidence:
+  source: reports/final_selection_val.json (python -m src.evaluate --split val --pair A3:A0)
+  A0_ensemble_val_auc: 0.9450830140485313
+  A3_ensemble_val_auc: 0.946360153256705
+  delta_auc_A3_minus_A0:
+    estimate: 0.0012771392081736277
+    ci_low: -0.014692422307364877
+    ci_high: 0.017879948914431676
+    replicates: 2000
+    undefined_replicates: 0
+  bootstrap:
+    B: 2000
+    seed: 20261016
+    level: 0.95
+    method: stratified cluster bootstrap, percentile
+    clusters:
+      all_negative: 174
+      all_positive: 27
+      mixed: 0
+    images: 201
+  outcome: delta > 0 but CI lower bound <= 0 -> A3 does not clearly beat A0 -> A0 selected
+selected: A0
+model:
+  name: VMamba-T, global view (A0 = VMamba-T baseline)
+  config: configs/models/vmamba_t.yaml
+  lr: 0.0001
+  input: 384
+  views: global
+  dataset: chaksu
+ensemble:
+  rule: mean of softmax[1] probabilities over the members (protocol)
+  members:
+  - run_id: baseline_vmamba_t_chaksu_lr0.0001_s20261101
+    best_pt_sha256: 076d1561154cefbe3db85736d73ae886f5983bc4b73c71a69de6b4e89f598641
+    best_epoch: 10
+  - run_id: baseline_vmamba_t_chaksu_lr0.0001_s20261102
+    best_pt_sha256: f89df30270d1b15102dee4d53d8bfb2595d31a9967fc2501de908c85012a8a5c
+    best_epoch: 10
+  - run_id: baseline_vmamba_t_chaksu_lr0.0001_s20261103
+    best_pt_sha256: 2a92a6866e2700ae8a5d3f6d9b3d04716fda46a562bb284df4e761144a371879
+    best_epoch: 10
+  - run_id: baseline_vmamba_t_chaksu_lr0.0001_s20261104
+    best_pt_sha256: 756ce54677b7488ed0e865567ec8e514ddcfdfe915901d83e7e7201cb3a2b3d6
+    best_epoch: 9
+  - run_id: baseline_vmamba_t_chaksu_lr0.0001_s20261105
+    best_pt_sha256: 1867ddd80040603433b76f37e2b6a0b6c2a0732a3fcfdf90443519be5f55c9f0
+    best_epoch: 15
+operating_points:
+  youden:
+    threshold: 0.39986809641122817
+    fitted_on: A0 ensemble Chaksu validation predictions
+    tie_rule: higher specificity, then higher threshold
+  deployable_90_specificity:
+    threshold: 0.4743595452979207
+    fitted_on: A0 ensemble Chaksu validation predictions
+calibration: 'none fitted in Checkpoint 2 (no temperature scaling is in the approved Checkpoint 2 plan); calibration
+  is reported (ECE, Brier, NLL) on raw ensemble probabilities. Any temperature for Checkpoint 3 would be fitted on
+  Chaksu validation only (configs/protocol.yaml scope)'
+external_use: 'Checkpoint 3: applied unchanged to other datasets with the Chaksu threshold; no retraining'

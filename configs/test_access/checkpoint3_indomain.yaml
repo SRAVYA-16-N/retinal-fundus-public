@@ -1,0 +1,54 @@
+# Checkpoint 3 in-domain models (approved D3). Every listed run is predicted on every eligible test partition
+# (transfer matrix); thresholds/temperatures from each model's own training-dataset validation split.
+status: frozen
+purpose: Checkpoint 3 in-domain external-dataset models on all eligible test partitions
+split: test
+targets:
+- chaksu
+- papila
+- acrima
+- rimone_dl
+runs:
+- baseline_vmamba_t_papila_lr0.0001_s20261101
+- baseline_vmamba_t_papila_lr0.0001_s20261102
+- baseline_vmamba_t_papila_lr0.0001_s20261103
+- baseline_maxvit_t_papila_lr0.0001_s20261101
+- baseline_maxvit_t_papila_lr0.0001_s20261102
+- baseline_maxvit_t_papila_lr0.0001_s20261103
+- baseline_vmamba_t_acrima_lr0.0001_s20261101
+- baseline_vmamba_t_acrima_lr0.0001_s20261102
+- baseline_vmamba_t_acrima_lr0.0001_s20261103
+- baseline_maxvit_t_acrima_lr0.0001_s20261101
+- baseline_maxvit_t_acrima_lr0.0001_s20261102
+- baseline_maxvit_t_acrima_lr0.0001_s20261103
+- baseline_vmamba_t_rimone_dl_lr0.0001_s20261101
+- baseline_vmamba_t_rimone_dl_lr0.0001_s20261102
+- baseline_vmamba_t_rimone_dl_lr0.0001_s20261103
+- baseline_maxvit_t_rimone_dl_lr0.0001_s20261101
+- baseline_maxvit_t_rimone_dl_lr0.0001_s20261102
+- baseline_maxvit_t_rimone_dl_lr0.0001_s20261103
+groups:
+  vmamba_t_papila:
+  - baseline_vmamba_t_papila_lr0.0001_s20261101
+  - baseline_vmamba_t_papila_lr0.0001_s20261102
+  - baseline_vmamba_t_papila_lr0.0001_s20261103
+  maxvit_t_papila:
+  - baseline_maxvit_t_papila_lr0.0001_s20261101
+  - baseline_maxvit_t_papila_lr0.0001_s20261102
+  - baseline_maxvit_t_papila_lr0.0001_s20261103
+  vmamba_t_acrima:
+  - baseline_vmamba_t_acrima_lr0.0001_s20261101
+  - baseline_vmamba_t_acrima_lr0.0001_s20261102
+  - baseline_vmamba_t_acrima_lr0.0001_s20261103
+  maxvit_t_acrima:
+  - baseline_maxvit_t_acrima_lr0.0001_s20261101
+  - baseline_maxvit_t_acrima_lr0.0001_s20261102
+  - baseline_maxvit_t_acrima_lr0.0001_s20261103
+  vmamba_t_rimone_dl:
+  - baseline_vmamba_t_rimone_dl_lr0.0001_s20261101
+  - baseline_vmamba_t_rimone_dl_lr0.0001_s20261102
+  - baseline_vmamba_t_rimone_dl_lr0.0001_s20261103
+  maxvit_t_rimone_dl:
+  - baseline_maxvit_t_rimone_dl_lr0.0001_s20261101
+  - baseline_maxvit_t_rimone_dl_lr0.0001_s20261102
+  - baseline_maxvit_t_rimone_dl_lr0.0001_s20261103

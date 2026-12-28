@@ -1,0 +1,6 @@
+# Checkpoint 3 PAPILA localizer evaluation per expert (approved D4); the localizer was trained on Chaksu only.
+status: frozen
+purpose: Checkpoint 3 PAPILA optic-disc localizer centres (test partition)
+split: test
+runs:
+- localizer

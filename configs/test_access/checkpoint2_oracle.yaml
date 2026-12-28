@@ -1,0 +1,10 @@
+# Oracle diagnostic: the three A3 checkpoints S[0:3] evaluated with ground-truth disc crops (never deployed).
+status: frozen  # frozen 2026-10-17, before any test access
+purpose: Checkpoint 2 oracle-crop diagnostic (A3 S[0:3]) on Chaksu test
+split: test
+dataset: chaksu
+oracle: true
+runs:
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261101
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261102
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261103

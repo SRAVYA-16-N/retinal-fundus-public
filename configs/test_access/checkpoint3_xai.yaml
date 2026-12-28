@@ -1,0 +1,34 @@
+# Checkpoint 3 Grad-CAM / XAI on test partitions with anatomy (execution plan §6; PAPILA per expert, approved D4).
+status: frozen
+purpose: Checkpoint 3 Grad-CAM and saliency metrics on test partitions
+split: test
+xai_datasets:
+- chaksu
+- rimone_dl
+- papila
+runs:
+- baseline_vmamba_t_chaksu_lr0.0001_s20261101
+- baseline_vmamba_t_chaksu_lr0.0001_s20261102
+- baseline_vmamba_t_chaksu_lr0.0001_s20261103
+- baseline_vmamba_t_chaksu_lr0.0001_s20261104
+- baseline_vmamba_t_chaksu_lr0.0001_s20261105
+- baseline_maxvit_t_chaksu_lr0.0001_s20261101
+- baseline_maxvit_t_chaksu_lr0.0001_s20261102
+- baseline_maxvit_t_chaksu_lr0.0001_s20261103
+- baseline_maxvit_t_chaksu_lr0.0001_s20261104
+- baseline_maxvit_t_chaksu_lr0.0001_s20261105
+- baseline_resnet50_chaksu_lr0.0001_s20261101
+- baseline_resnet50_chaksu_lr0.0001_s20261102
+- baseline_resnet50_chaksu_lr0.0001_s20261103
+- baseline_vit_s16_chaksu_lr0.0001_s20261101
+- baseline_vit_s16_chaksu_lr0.0001_s20261102
+- baseline_vit_s16_chaksu_lr0.0001_s20261103
+- baseline_convnext_t_chaksu_lr0.0003_s20261101
+- baseline_convnext_t_chaksu_lr0.0003_s20261102
+- baseline_convnext_t_chaksu_lr0.0003_s20261103
+- baseline_mambaout_t_chaksu_lr0.0001_s20261101
+- baseline_mambaout_t_chaksu_lr0.0001_s20261102
+- baseline_mambaout_t_chaksu_lr0.0001_s20261103
+delins_runs:
+- baseline_vmamba_t_chaksu_lr0.0001_s20261101
+- baseline_maxvit_t_chaksu_lr0.0001_s20261101

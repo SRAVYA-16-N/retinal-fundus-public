@@ -1,0 +1,33 @@
+# Checkpoint 3 zero-shot transfer (approved D1: external TEST partitions). Frozen Chaksu A0 and the validation-selected
+# comparator MaxViT-T, no retraining; threshold/temperature from Chaksu validation only.
+status: frozen
+purpose: Checkpoint 3 zero-shot transfer of frozen Chaksu A0 and MaxViT-T to external test partitions
+split: test
+targets:
+- papila
+- acrima
+- rimone_dl
+runs:
+- baseline_vmamba_t_chaksu_lr0.0001_s20261101
+- baseline_vmamba_t_chaksu_lr0.0001_s20261102
+- baseline_vmamba_t_chaksu_lr0.0001_s20261103
+- baseline_vmamba_t_chaksu_lr0.0001_s20261104
+- baseline_vmamba_t_chaksu_lr0.0001_s20261105
+- baseline_maxvit_t_chaksu_lr0.0001_s20261101
+- baseline_maxvit_t_chaksu_lr0.0001_s20261102
+- baseline_maxvit_t_chaksu_lr0.0001_s20261103
+- baseline_maxvit_t_chaksu_lr0.0001_s20261104
+- baseline_maxvit_t_chaksu_lr0.0001_s20261105
+groups:
+  A0:
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261101
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261102
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261103
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261104
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261105
+  maxvit_t:
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261101
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261102
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261103
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261104
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261105

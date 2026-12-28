@@ -1,0 +1,108 @@
+# Checkpoint 2 test access (Chaksu test split). Runs listed once; A0 = the five VMamba-T baseline runs.
+# Groups are documentation for src/evaluate.py; `runs` is what src/predict.py reads.
+status: frozen  # frozen 2026-10-17 after configs/final_model.yaml was fixed on validation (A0)
+final_model: configs/final_model.yaml  # selected A0 = groups.A0
+purpose: Checkpoint 2 locked final evaluation (baselines, ablations, final model) on Chaksu test
+split: test
+dataset: chaksu
+runs:
+  - baseline_resnet50_chaksu_lr0.0001_s20261101
+  - baseline_resnet50_chaksu_lr0.0001_s20261102
+  - baseline_resnet50_chaksu_lr0.0001_s20261103
+  - baseline_vit_s16_chaksu_lr0.0001_s20261101
+  - baseline_vit_s16_chaksu_lr0.0001_s20261102
+  - baseline_vit_s16_chaksu_lr0.0001_s20261103
+  - baseline_convnext_t_chaksu_lr0.0003_s20261101
+  - baseline_convnext_t_chaksu_lr0.0003_s20261102
+  - baseline_convnext_t_chaksu_lr0.0003_s20261103
+  - baseline_mambaout_t_chaksu_lr0.0001_s20261101
+  - baseline_mambaout_t_chaksu_lr0.0001_s20261102
+  - baseline_mambaout_t_chaksu_lr0.0001_s20261103
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261101
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261102
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261103
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261104
+  - baseline_maxvit_t_chaksu_lr0.0001_s20261105
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261101
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261102
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261103
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261104
+  - baseline_vmamba_t_chaksu_lr0.0001_s20261105
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261101
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261102
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261103
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261104
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261105
+  - ablation_a2_vmamba_t_dual_concat_chaksu_lr0.0001_s20261101
+  - ablation_a2_vmamba_t_dual_concat_chaksu_lr0.0001_s20261102
+  - ablation_a2_vmamba_t_dual_concat_chaksu_lr0.0001_s20261103
+  - ablation_a1_vmamba_t_local_chaksu_lr0.0001_s20261101
+  - ablation_a1_vmamba_t_local_chaksu_lr0.0001_s20261102
+  - ablation_a1_vmamba_t_local_chaksu_lr0.0001_s20261103
+  - ablation_c1_convnext_t_dual_gate_chaksu_lr0.0001_s20261101
+  - ablation_c1_convnext_t_dual_gate_chaksu_lr0.0001_s20261102
+  - ablation_c1_convnext_t_dual_gate_chaksu_lr0.0001_s20261103
+  - ablation_c2_mambaout_t_dual_gate_chaksu_lr0.0001_s20261101
+  - ablation_c2_mambaout_t_dual_gate_chaksu_lr0.0001_s20261102
+  - ablation_c2_mambaout_t_dual_gate_chaksu_lr0.0001_s20261103
+groups:
+  resnet50:
+    - baseline_resnet50_chaksu_lr0.0001_s20261101
+    - baseline_resnet50_chaksu_lr0.0001_s20261102
+    - baseline_resnet50_chaksu_lr0.0001_s20261103
+  vit_s16:
+    - baseline_vit_s16_chaksu_lr0.0001_s20261101
+    - baseline_vit_s16_chaksu_lr0.0001_s20261102
+    - baseline_vit_s16_chaksu_lr0.0001_s20261103
+  convnext_t:
+    - baseline_convnext_t_chaksu_lr0.0003_s20261101
+    - baseline_convnext_t_chaksu_lr0.0003_s20261102
+    - baseline_convnext_t_chaksu_lr0.0003_s20261103
+  mambaout_t:
+    - baseline_mambaout_t_chaksu_lr0.0001_s20261101
+    - baseline_mambaout_t_chaksu_lr0.0001_s20261102
+    - baseline_mambaout_t_chaksu_lr0.0001_s20261103
+  maxvit_t:
+    - baseline_maxvit_t_chaksu_lr0.0001_s20261101
+    - baseline_maxvit_t_chaksu_lr0.0001_s20261102
+    - baseline_maxvit_t_chaksu_lr0.0001_s20261103
+    - baseline_maxvit_t_chaksu_lr0.0001_s20261104
+    - baseline_maxvit_t_chaksu_lr0.0001_s20261105
+  vmamba_t:
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261101
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261102
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261103
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261104
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261105
+  A0:
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261101
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261102
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261103
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261104
+    - baseline_vmamba_t_chaksu_lr0.0001_s20261105
+  A3:
+    - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261101
+    - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261102
+    - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261103
+    - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261104
+    - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261105
+  A2:
+    - ablation_a2_vmamba_t_dual_concat_chaksu_lr0.0001_s20261101
+    - ablation_a2_vmamba_t_dual_concat_chaksu_lr0.0001_s20261102
+    - ablation_a2_vmamba_t_dual_concat_chaksu_lr0.0001_s20261103
+  A1:
+    - ablation_a1_vmamba_t_local_chaksu_lr0.0001_s20261101
+    - ablation_a1_vmamba_t_local_chaksu_lr0.0001_s20261102
+    - ablation_a1_vmamba_t_local_chaksu_lr0.0001_s20261103
+  C1:
+    - ablation_c1_convnext_t_dual_gate_chaksu_lr0.0001_s20261101
+    - ablation_c1_convnext_t_dual_gate_chaksu_lr0.0001_s20261102
+    - ablation_c1_convnext_t_dual_gate_chaksu_lr0.0001_s20261103
+  C2:
+    - ablation_c2_mambaout_t_dual_gate_chaksu_lr0.0001_s20261101
+    - ablation_c2_mambaout_t_dual_gate_chaksu_lr0.0001_s20261102
+    - ablation_c2_mambaout_t_dual_gate_chaksu_lr0.0001_s20261103
+oracle_runs:  # ground-truth disc crops, diagnostic only (configs/test_access/checkpoint2_oracle.yaml)
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261101
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261102
+  - ablation_a3_vmamba_t_dual_gate_chaksu_lr0.0001_s20261103
