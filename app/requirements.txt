@@ -1,0 +1,9 @@
+# Extra packages for the local web app (on top of the project requirements and a CPU or CUDA torch build).
+# Versions installed and tested on 2026-10-23 (Python 3.14, Windows).
+fastapi==0.161.1
+uvicorn==0.54.0
+python-multipart==0.0.32
+httpx==0.28.1   # test client only (tests/test_app.py)
+# VMamba-T (the research model) imports these from its upstream source tree; same versions as the Kaggle training image.
+fvcore==0.1.5.post20221221
+einops==0.8.2
