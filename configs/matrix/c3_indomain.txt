@@ -1,0 +1,20 @@
+# Checkpoint 3 in-domain training (approved D3, 2026-10-18): final configuration (VMamba-T = A0 config) and the
+# validation-selected comparator MaxViT-T, Chaksu-chosen LR 1e-4, seeds S[0:3], own train/val of each external dataset.
+configs/models/vmamba_t.yaml 20261101 --lr 1e-4 --dataset papila
+configs/models/vmamba_t.yaml 20261102 --lr 1e-4 --dataset papila
+configs/models/vmamba_t.yaml 20261103 --lr 1e-4 --dataset papila
+configs/models/maxvit_t.yaml 20261101 --lr 1e-4 --dataset papila
+configs/models/maxvit_t.yaml 20261102 --lr 1e-4 --dataset papila
+configs/models/maxvit_t.yaml 20261103 --lr 1e-4 --dataset papila
+configs/models/vmamba_t.yaml 20261101 --lr 1e-4 --dataset acrima
+configs/models/vmamba_t.yaml 20261102 --lr 1e-4 --dataset acrima
+configs/models/vmamba_t.yaml 20261103 --lr 1e-4 --dataset acrima
+configs/models/maxvit_t.yaml 20261101 --lr 1e-4 --dataset acrima
+configs/models/maxvit_t.yaml 20261102 --lr 1e-4 --dataset acrima
+configs/models/maxvit_t.yaml 20261103 --lr 1e-4 --dataset acrima
+configs/models/vmamba_t.yaml 20261101 --lr 1e-4 --dataset rimone_dl
+configs/models/vmamba_t.yaml 20261102 --lr 1e-4 --dataset rimone_dl
+configs/models/vmamba_t.yaml 20261103 --lr 1e-4 --dataset rimone_dl
+configs/models/maxvit_t.yaml 20261101 --lr 1e-4 --dataset rimone_dl
+configs/models/maxvit_t.yaml 20261102 --lr 1e-4 --dataset rimone_dl
+configs/models/maxvit_t.yaml 20261103 --lr 1e-4 --dataset rimone_dl

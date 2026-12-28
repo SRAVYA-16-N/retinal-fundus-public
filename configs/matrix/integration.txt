@@ -1,0 +1,9 @@
+# Checkpoint 2 prerequisite B (GPU integration): one full epoch per model, fixed LR, experiment=integration.
+# Not results. Timing and peak memory feed the compute estimate in reports/checkpoint2_execution_plan.md.
+configs/integration/resnet50.yaml 1 --epochs 1
+configs/integration/convnext_t.yaml 1 --epochs 1
+configs/integration/vit_s16.yaml 1 --epochs 1
+configs/integration/maxvit_t.yaml 1 --epochs 1
+configs/integration/mambaout_t.yaml 1 --epochs 1
+configs/integration/vmamba_t.yaml 1 --epochs 1
+configs/integration/vmamba_t_dual_gate.yaml 1 --dataset acrima

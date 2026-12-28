@@ -1,0 +1,21 @@
+# Checkpoint 2, campaign 1: baseline LR grid on Chaksu (approved plan section 6). Tuning seed S[0] = 20261101.
+# Choose each model's LR by best-checkpoint validation AUC (tie -> lower LR). The ResNet-50 3e-4 cell is
+# listed first and doubles as the sanity run (reports/sanity_resnet50.md).
+configs/models/resnet50.yaml 20261101 --lr 3e-4
+configs/models/resnet50.yaml 20261101 --lr 1e-4
+configs/models/resnet50.yaml 20261101 --lr 1e-3
+configs/models/vit_s16.yaml 20261101 --lr 1e-4
+configs/models/vit_s16.yaml 20261101 --lr 3e-4
+configs/models/vit_s16.yaml 20261101 --lr 1e-3
+configs/models/convnext_t.yaml 20261101 --lr 1e-4
+configs/models/convnext_t.yaml 20261101 --lr 3e-4
+configs/models/convnext_t.yaml 20261101 --lr 1e-3
+configs/models/mambaout_t.yaml 20261101 --lr 1e-4
+configs/models/mambaout_t.yaml 20261101 --lr 3e-4
+configs/models/mambaout_t.yaml 20261101 --lr 1e-3
+configs/models/maxvit_t.yaml 20261101 --lr 1e-4
+configs/models/maxvit_t.yaml 20261101 --lr 3e-4
+configs/models/maxvit_t.yaml 20261101 --lr 1e-3
+configs/models/vmamba_t.yaml 20261101 --lr 1e-4
+configs/models/vmamba_t.yaml 20261101 --lr 3e-4
+configs/models/vmamba_t.yaml 20261101 --lr 1e-3
