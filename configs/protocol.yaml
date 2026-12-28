@@ -1,0 +1,129 @@
+# Evaluation protocol — Checkpoint 1 FROZEN (Week1 memo v4 + approved decisions of 2026-10-15).
+# Frozen by explicit user approval on 2026-10-16; any later change requires explicit approval.
+status: frozen
+version: "1.0"
+freeze:
+  approved_on: 2026-10-16
+  approval_basis: reports/reviews/checkpoint1_acceptance_codex.md
+  validated_pipeline_commit: 4db6905568a1e9561114dfedcba28f4e7d73687e
+  evidence_commit: 4e9445dfbd109c41d46894e6a6f78ca57b71a6c2
+  scientific_protocol_pre_freeze_sha256: c98e103d4e09dbc86977850c5afae5a4911c5a1b08436a81edb4351fb6e27a5d
+  immutable_artifacts:
+    manifest_sha256: c33e85b650581002ab98ee6572625030f031712faaf45a52511aee66ba40433d
+    links_sha256: 0b7a59085f16ffde54d453cbb6c976e716ed65f25330c372f78cda46cf4d010a
+    split_report_sha256: 821d49664e2cd66166cda5feea911c2a78711376045b4060df83638148a6328b
+    near_duplicate_reviews_sha256: e255858f5a2a5312fc823048509ec0333b2dee3015ae78ed5f5af36669475887
+    build_info_sha256: 18418ce9bfad83ad8cf49f6a9b27385da98d7917102a4a37176c06b9a4037b3b
+    data_config_sha256_lf: 5729ddbe5216526d3514fc22b6f53fc404136ddd47392a942dd665499523e298
+  artifact_status_note: >-
+    data/manifest.csv retains its validated candidate_unapproved build marker; the exact candidate
+    splits are approved and frozen by the fingerprints above without rewriting the artifact.
+  checkpoint2_training_prerequisites:
+    - real torch DataLoader/collate_torch integration test
+    - GPU verification of relevant changed training-notebook paths
+generated_from:
+  memo: Week1_Protocol_Decision_Memo_v4.md (outside the repository)
+  manifest: data/manifest.csv            # fingerprints in data/build_info.json
+  links: data/links.csv
+  near_duplicate_reviews: data/near_duplicate_reviews.csv
+
+scope:
+  full_fundus: [chaksu, papila]
+  crop: [acrima, rimone_dl]               # optic-disc crops
+  crop_deferred: [origa, refuge2]         # crop datasets, labels unresolved (see labels)
+  reporting: full and crop results in separate tables; never pooled
+  chaksu_model_on_crop_datasets:          # memo v4 Decision 1, option (a)
+    rule: frozen Chaksu model applied unchanged; single-view models get the crop as their only input;
+      dual-view models get the same crop as global and local input (no localizer, no crops.py);
+      standard evaluation transform; threshold/temperature/seed ensemble from Chaksu only
+    label: field-of-view + domain + endpoint shift
+
+labels:                                   # derived `label`; source values kept unchanged
+  chaksu:    {map: {NORMAL: 0, GLAUCOMA SUSPECT: 1}, endpoint: glaucoma suspect (5-expert majority, image-based)}
+  papila:    {map: {"0": 0, "1": 1}, excluded: "2 (suspect)", endpoint: clinical glaucoma diagnosis}
+  acrima:    {map: {no _g_ in name: 0, _g_ in name: 1}, endpoint: as labelled by source}
+  rimone_dl: {map: {normal: 0, glaucoma: 1}, endpoint: expert visual re-labelling}
+  origa:     {map: null, status: unresolved, eligible: false}
+  refuge2:   {map: null, status: unresolved, eligible: false, conflicts: 4 files with conflicting duplicate labels stay excluded}
+  unresolved_rule: blank derived label; never trained or evaluated; audit-only inspection allowed
+
+identity_and_dependence:
+  patient_id: verified source identity only (PAPILA); blank elsewhere
+  group_id: connected components of within-dataset links (never a patient identity)
+  link_types_consumed:
+    patient_verified: PAPILA shared clinical ID (OD-OS)
+    exact_duplicate: identical file bytes or decoded RGB pixels (SHA-256)
+    near_duplicate_confirmed: schema-v2 review status `confirmed` only (src/data/links.py)
+    precautionary: Chaksu P<n>_Image1/2 pairs (naming + EXIF) and near-duplicate reviews with status `uncertain`
+  link_statuses_not_consumed: [candidate, provisional, rejected]
+  cross_dataset_links: kept for evaluation exclusions; never merge groups (none recorded so far)
+  train_test_link_rule: a Chaksu source-Train image linked to a source-Test image is excluded in metadata
+    (exclusion_reason precautionary_link_to_source_test); currently P10_Image1 and IMG_2715
+  near_duplicate_search:
+    candidates: pHash 64-bit Hamming distance 0-2 (200 pairs) plus all exact SHA-256 matches
+    review: every candidate visually reviewed (FOV-masked full view + disc-detail crop); ORB inliers are triage only
+    limitation: no claim of exhaustive repeat detection; known repeat captures reach pHash distance 30 (P10 at 18)
+
+exact_duplicate_sensitivity:
+  cohort: primary cohort with one representative per within-dataset exact-duplicate set (smallest node_id)
+  implementation: src/data/cohorts.py (exact_duplicate_sensitivity_cohort)
+  rule: label/prediction independent; same cohort for every compared model; reported separately from primary
+    image-weighted results; source Test inventory unchanged
+  status: defined, not yet run (no model results exist)
+
+splits:
+  status: approved_by_protocol_freeze
+  validated_manifest_marker: candidate_unapproved  # historical build marker retained without rewriting
+  seed: 20261015                          # fixed before any model was trained; never chosen by performance
+  algorithm: seeded whole-group greedy assignment by per-stratum image deficit (src/data/splits.py);
+    a single allocation (an earlier best-of-1,000 search was removed because every candidate tied)
+  chaksu: {test: source Test unchanged, val: ~20% of eligible source Train by whole group, strata: camera x group label composition}
+  papila: {targets: {train: 0.70, val: 0.15, test: 0.15}, strata: group label composition}
+  acrima: {targets: {train: 0.70, val: 0.15, test: 0.15}, strata: group label composition}
+  rimone_dl: {targets: {train: 0.70, val: 0.15, test: 0.15}, strata: group label composition}
+  origa: no partitions (deferred)
+  refuge2: no partitions (deferred)
+  tolerances:
+    image_share: max(0.02, largest group share)
+    positive_rate: max(0.03, change from moving one positive group); +-1 positive when expected positives <= 10
+  invariants: no eligible group in two partitions; ineligible rows have blank split; source partitions unchanged
+  achieved: data/split_report.json (all partitions within tolerance at build time)
+
+preprocessing:
+  input_size: 384
+  fov:                                    # src/data/fov.py; label-independent; parameters fixed
+    full_fundus: segment retinal field (threshold 5/255 on blurred max channel, opening 3% of side,
+      largest plausible component, convex hull, 0.5% margin); pixels outside set to black; crop = field box
+    crop_datasets: no masking, no crop
+    failure: raise FOVError (training/evaluation); audit scripts may use the recorded whole-image fallback
+  geometry: crop -> pad to square (black, centred) -> resize; recorded per item for localizer/XAI mapping
+  interpolation: {image_down: INTER_AREA, image_up: INTER_LINEAR, masks: INTER_NEAREST}
+  normalisation: ImageNet mean/std
+  augmentation_train_only: {hflip: 0.5, rotation_deg: 15, resized_crop_area: [0.85, 1.0], aspect: [0.9, 1.1],
+    brightness: 0.1, contrast: 0.1, saturation: 0.1, stream: "numpy default_rng([seed, epoch, index])"}
+  papila_contours: not rasterised (no approved expert-merge rule)
+  overlays: observed outside-field Remidio Id/Date/laterality/MRN text is removed by FOV masking;
+    material inside or touching the retinal field may remain (a Forus edge mark is documented), so this is
+    not a complete de-identification guarantee; overlay content is never parsed into metadata
+
+metrics:                                  # planned by the original four-week plan; implementation remains pending
+  status: planned_not_implemented
+  discrimination_and_classification: [roc_auc, sensitivity, specificity, f1, precision, accuracy, confusion_matrix,
+    sensitivity_at_90_percent_specificity]
+  calibration: {ece: 15 equal-mass bins, brier_score: true, nll: true}
+  thresholded_metrics: use the threshold_rule below
+  comparison_statistic: roc_auc
+
+threshold_rule: Youden's J on the validation split of the training dataset (memo v4; Chaksu val for external tests)
+
+seeds:
+  model_seeds: {vmamba_t_a0_a3_and_best_baseline: 5, others: 3}   # memo v4 3d; exact values pending (set before training)
+  reporting: individual-seed mean +- SD; inference on seed-ensemble (mean probability) predictions
+
+statistics:
+  confidence_intervals: stratified cluster bootstrap over group_id (composition strata all-neg/all-pos/mixed),
+    whole clusters with all eligible images, 2000 replicates, percentile 95%, fixed seed;
+    "patient-level" for PAPILA only, "image-level, clustered by dependence group" elsewhere
+  hypothesis_tests: deferred                # memo v4 p-value proposal NOT adopted; needs explicit approval
+  delong: omitted wherever any cluster has size > 1
+  limitation: only PAPILA is patient-independent; unrecognised same-subject images make intervals optimistic
