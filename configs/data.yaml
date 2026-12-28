@@ -1,0 +1,27 @@
+# Dataset root paths per profile. Code reads these (src/data/paths.py); never hard-code paths.
+# Manifest paths are source-relative with forward slashes and are joined to these roots.
+# Chaksu's root is the parent of Chaksu_Originals_Subset (manifest paths include that folder).
+
+local:
+  chaksu: data/raw
+  refuge2: data/raw/REFUGE2
+  origa: data/raw/ORIGA
+  papila: data/raw/PAPILA
+  acrima: data/raw/ACRIMA
+  rimone_dl: data/raw/RIM-ONE-DL
+
+kaggle:
+  chaksu: /kaggle/input/datasets/dataset-owner/chaksu-images-labels-and-selected-od-oc-masks
+  refuge2: /kaggle/input/datasets/dataset-owner/refuge2-rdd-net-roi-images-and-source-labels
+  origa: /kaggle/input/datasets/dataset-owner/origa-rdd-net-crops-and-source-labels
+  papila: /kaggle/input/datasets/dataset-owner/papila-images-clinical-data-and-expert-contours
+  acrima: /kaggle/input/datasets/dataset-owner/acrima-original-images-and-labels
+  rimone_dl: /kaggle/input/datasets/dataset-owner/rim-one-dl-images-and-reference-segmentations
+
+# Explicit prefix rewrites for mounted layouts with extra wrapper folders (no filesystem search).
+# RIM-ONE-DL on Kaggle: wrappers recorded in data/metadata/rimone_dl/README.md (verified upload).
+prefix_maps:
+  kaggle:
+    rimone_dl:
+      "RIM-ONE_DL_images/": "RIM-ONE_DL_images/RIM-ONE_DL_images/"
+      "RIM-ONE_DL_reference_segmentations/": "RIM-ONE_DL_reference_segmentations/RIM-ONE_DL_reference_segmentations/"
