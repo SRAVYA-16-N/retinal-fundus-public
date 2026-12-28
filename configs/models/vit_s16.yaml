@@ -1,0 +1,17 @@
+# Baseline: vit_s16, global view only. Shared budget for all six baselines (reports/checkpoint2_execution_plan.md).
+experiment: baseline
+model: vit_s16
+views: global
+pretrained: true
+lr: null            # chosen by the validation LR grid {1e-4, 3e-4, 1e-3}; pass --lr (see reports/lr_grid.md)
+weight_decay: 0.05
+epochs: 30
+warmup_epochs: 2
+batch_size: 16      # micro-batch; effective batch 32 with accum_steps 2
+accum_steps: 2
+patience: 7         # early stopping on validation loss
+min_delta: 0.0
+grad_clip: 1.0
+amp: true
+num_workers: 4
+eval_batch_size: 32
