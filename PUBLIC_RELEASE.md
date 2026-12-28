@@ -1,0 +1,132 @@
+# Public source release inventory
+
+Prepared from development at cd476e9, without merging development history.
+
+This snapshot omits patient-level data, dataset imagery, notebooks (including outputs), internal reports and environment dumps. Two aggregate research result files are retained. Personal workstation paths in source/configuration/documentation were replaced with generic relative paths; the Kaggle owner was replaced with a placeholder. The scientific protocol is unchanged; its historical hashes reference private original artifacts.
+
+This folder is a separate source-release repository. At review, its local history contained one initial commit and no development branch. That initial commit includes a personal author email in Git metadata. Publishing another repository or branch requires reviewing its history separately. A file scan does not guarantee absence of every secret or privacy issue. See SECURITY_REVIEW.md for this folder's review scope.
+
+Model weights, original datasets, virtual environments, and other ignored local files are not included. They are not part of the tracked exclusion list below.
+
+## Files excluded from development
+
+- `CLAUDE.md`
+- `configs/cache_reference.json`
+- `configs/campaigns/session_a_estimates.json`
+- `configs/crop_reference.json`
+- `configs/disc_ratio.json`
+- `configs/integration_expected.json`
+- `data/build_info.json`
+- `data/links.csv`
+- `data/manifest.csv`
+- `data/metadata/acrima/README.md`
+- `data/metadata/acrima/acrima_manifest.csv`
+- `data/metadata/chaksu/README.md`
+- `data/metadata/chaksu/chaksu_manifest.csv`
+- `data/metadata/chaksu/chaksu_manifest_audit.csv`
+- `data/metadata/origa/README.md`
+- `data/metadata/origa/origa_manifest.csv`
+- `data/metadata/papila/README.md`
+- `data/metadata/papila/papila_manifest.csv`
+- `data/metadata/refuge2/README.md`
+- `data/metadata/refuge2/refuge2_duplicate_audit.csv`
+- `data/metadata/refuge2/refuge2_manifest.csv`
+- `data/metadata/rimone_dl/README.md`
+- `data/metadata/rimone_dl/rimone_dl_manifest.csv`
+- `data/near_duplicate_reviews.csv`
+- `data/split_report.json`
+- `kaggle/build_wheels.ipynb`
+- `kaggle/build_wheels/kernel-metadata.json`
+- `kaggle/make_run_nb.py`
+- `kaggle/run.ipynb`
+- `kaggle/run/kernel-metadata.json`
+- `kaggle/validate_data.ipynb`
+- `kaggle/validate_data/kernel-metadata.json`
+- `kaggle/validate_data/requirements.txt`
+- `reports/addendum/confidence_val.json`
+- `reports/addendum/risk_coverage_val.png`
+- `reports/app/vmamba_cpu_equivalence_torch_chunked.json`
+- `reports/app/vmamba_cpu_equivalence_torch_reference.json`
+- `reports/checkpoint2_execution_plan.md`
+- `reports/checkpoint3/access_logs/final_log_c3_indomain.txt`
+- `reports/checkpoint3/access_logs/final_log_c3_local.txt`
+- `reports/checkpoint3/access_logs/final_log_c3_xai_baselines.txt`
+- `reports/checkpoint3/access_logs/final_log_c3_xai_primary.txt`
+- `reports/checkpoint3/access_logs/final_log_c3_zeroshot.txt`
+- `reports/checkpoint3/artifact_hashes.json`
+- `reports/checkpoint3/calibration.md`
+- `reports/checkpoint3/error_analysis.md`
+- `reports/checkpoint3/external_generalization.md`
+- `reports/checkpoint3/failures_fn.txt`
+- `reports/checkpoint3/failures_fp.txt`
+- `reports/checkpoint3/figures/reliability.png`
+- `reports/checkpoint3/figures/risk_coverage.png`
+- `reports/checkpoint3/figures/roc_external.png`
+- `reports/checkpoint3/figures/transfer_matrix.png`
+- `reports/checkpoint3/localizer_papila.md`
+- `reports/checkpoint3/papila_contour_alignment.json`
+- `reports/checkpoint3/reproducibility.md`
+- `reports/checkpoint3/session_c_verification.json`
+- `reports/checkpoint3/statistical_analysis.md`
+- `reports/checkpoint3/title_decision.md`
+- `reports/checkpoint3/xai_evaluation.md`
+- `reports/checkpoint3_execution_plan.md`
+- `reports/dataset_audit.md`
+- `reports/dataset_audit_tables.md`
+- `reports/duplicates.csv`
+- `reports/efficiency.md`
+- `reports/eval_test.json`
+- `reports/eval_test_oracle.json`
+- `reports/eval_test_oracle_deployed.json`
+- `reports/figures/.gitkeep`
+- `reports/figures/crops_examples_val.png`
+- `reports/figures/roc_test_ablations.png`
+- `reports/figures/roc_test_baselines.png`
+- `reports/figures/sanity_resnet50_curves.png`
+- `reports/figures/training_curves_ablations_val.png`
+- `reports/figures/training_curves_baselines_val.png`
+- `reports/final_selection_val.json`
+- `reports/fov_audit.csv`
+- `reports/fov_audit.parameters.json`
+- `reports/gate_values.md`
+- `reports/gate_values_val.json`
+- `reports/handoffs/checkpoint1_claude.md`
+- `reports/handoffs/checkpoint1_midpoint.md`
+- `reports/handoffs/checkpoint1_midpoint_fixes.md`
+- `reports/handoffs/checkpoint2_claude.md`
+- `reports/handoffs/checkpoint2_closure_fixes.md`
+- `reports/handoffs/checkpoint3_claude.md`
+- `reports/kaggle_validation/README.md`
+- `reports/kaggle_validation/kernel-metadata.pulled.json`
+- `reports/kaggle_validation/validate_env_freeze.txt`
+- `reports/kaggle_validation/validation.json`
+- `reports/localizer_hit_rate.md`
+- `reports/lr_grid.json`
+- `reports/lr_grid.md`
+- `reports/project_progress.md`
+- `reports/protocol_deviations.md`
+- `reports/reviews/checkpoint1_acceptance_codex.md`
+- `reports/reviews/checkpoint1_final_codex.md`
+- `reports/reviews/checkpoint1_midpoint_codex.md`
+- `reports/reviews/checkpoint2_closure_codex.md`
+- `reports/reviews/checkpoint3_final_codex.md`
+- `reports/run_env.json`
+- `reports/sample_batches/acrima.png`
+- `reports/sample_batches/audit_only_origa_refuge2.png`
+- `reports/sample_batches/chaksu.png`
+- `reports/sample_batches/papila.png`
+- `reports/sample_batches/rimone_dl.png`
+- `reports/sanity_resnet50.md`
+- `reports/session_a.md`
+- `reports/session_a_verification.json`
+- `reports/smoke_junit.xml`
+- `reports/smoke_results.jsonl`
+- `reports/smoke_test.md`
+- `reports/table2_baselines.md`
+- `reports/table3_ablation.md`
+- `reports/test_access_log.jsonl`
+- `reports/xai_audit/README.md`
+- `reports/xai_audit/attribution_methods_validation.png`
+- `reports/xai_audit/audit_results.json`
+- `reports/xai_audit/overlays_validation.png`
+- `reports/xai_audit/sweep_maps_val.npz`
